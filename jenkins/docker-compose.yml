@@ -1,0 +1,17 @@
+# Запуск:  docker compose -f jenkins/docker-compose.yml up -d --build
+# Интерфейс: http://localhost:8080 (начальный пароль: docker logs jenkins)
+services:
+  jenkins:
+    build: .
+    container_name: jenkins
+    user: root            # нужен доступ к docker.sock; для учебного стенда допустимо
+    ports:
+      - "8080:8080"
+      - "50000:50000"
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    restart: unless-stopped
+
+volumes:
+  jenkins_home:

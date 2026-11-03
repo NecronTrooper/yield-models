@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.log
+reports/
+
+# не входят в репозиторий кода: данные, результаты, статьи, ноутбуки
+data/
+results/
+docs/
+notebooks/
