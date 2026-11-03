@@ -1,4 +1,4 @@
-// CI-пайплайн: на каждый коммит собирает Docker-образ и прогоняет в нём unit-тесты.
+    // CI-пайплайн: на каждый коммит собирает Docker-образ и прогоняет в нём unit-тесты.
 // Образ в Docker Hub отправляется только при PUSH_IMAGE=true (нужны credentials 'dockerhub').
 pipeline {
     agent any
