@@ -1,0 +1,6 @@
+# Нужны только для моделей цен Prophet и LSTM (run_prices.py --models extra).
+# В Docker-образ не входят: связанные тесты без этих пакетов пропускаются.
+# torch без CUDA: pip install torch --index-url https://download.pytorch.org/whl/cpu
+-r requirements.txt
+prophet
+torch

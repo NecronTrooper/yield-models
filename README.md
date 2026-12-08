@@ -12,6 +12,18 @@ Jenkinsfile     CI-пайплайн: сборка образа и тесты н�
 jenkins/        Dockerfile и docker-compose для локального Jenkins
 ```
 
+## Модели цен и рекомендательный модуль
+
+```bash
+python src/run_prices.py            # бэктест шести базовых моделей цен -> results/prices/
+python src/run_prices.py --models extra   # + ARIMA, Prophet, LSTM (нужен requirements-extra.txt)
+python src/run_recommender.py       # CF (холодный старт) и LP (сезоны 2023-2025) -> results/recommender/
+python src/compare_yield_price.py   # сопоставление ошибок урожайности и цены -> results/comparison/
+python src/make_practice_figures.py # рисунки для отчёта по практике
+```
+
+Входные данные цен: `data/producer_prices_monthly.csv`. Это копия `output/16_producer_prices_monthly.csv` из репозитория сбора данных [kazakhstan-agri-recommender-data](https://github.com/NecronTrooper/kazakhstan-agri-recommender-data).
+
 ## Тесты
 
 Локально:
